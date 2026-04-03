@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entretien Northsider | Services d'entretien extérieur</title>
+  <meta name="description" content="Entretien Northsider offre des services d'entretien extérieur résidentiel et commercial dans les Laurentides. Demandez votre soumission gratuite." />
+  <style>
+    :root {
+      --green-dark: #133d1f;
+      --green: #2f7d32;
+      --green-light: #6eb43f;
+      --cream: #f6f3e8;
+      --text: #1e1e1e;
+      --white: #ffffff;
+      --shadow: 0 12px 30px rgba(0,0,0,0.12);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #eef4e8 0%, #f9f8f2 100%);
+      line-height: 1.55;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      color: var(--green-dark);
+    }
+
+    .brand img {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #fff;
+      padding: 4px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-size: 0.96rem;
+      color: #2a2a2a;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: 0.2s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-light) 100%);
+      color: white;
+      box-shadow: 0 10px 20px rgba(47,125,50,0.24);
+    }
+
+    .btn-primary:hover { transform: translateY(-1px); }
+
+    .btn-secondary {
+      background: white;
+      color: var(--green-dark);
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .hero {
+      padding: 56px 0 38px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: rgba(110,180,63,0.16);
+      color: var(--green-dark);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 4.4rem);
+      line-height: 1.02;
+      margin: 0 0 18px;
+      color: var(--green-dark);
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      margin: 0 0 14px;
+      max-width: 650px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .contact-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .pill {
+      background: white;
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 999px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      font-weight: 600;
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, #f2f7e9 0%, #ffffff 100%);
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(0,0,0,0.06);
+      text-align: center;
+    }
+
+    .hero-card img {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      object-fit: contain;
+    }
+
+    section {
+      padding: 34px 0;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      margin: 0 0 10px;
+      color: var(--green-dark);
+    }
+
+    .section-subtitle {
+      margin: 0 0 24px;
+      color: #4d4d4d;
+      max-width: 760px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      color: var(--green-dark);
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: #555;
+    }
+
+    .highlight {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .highlight .card ul {
+      padding-left: 18px;
+      margin: 12px 0 0;
+    }
+
+    .highlight .card li { margin-bottom: 8px; }
+
+    .form-wrap {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .info-box {
+      background: linear-gradient(180deg, var(--green-dark) 0%, #205729 100%);
+      color: white;
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-box h3 {
+      margin-top: 0;
+      font-size: 1.5rem;
+    }
+
+    .info-box p,
+    .info-box li { color: rgba(255,255,255,0.92); }
+
+    .info-box ul {
+      padding-left: 18px;
+      margin-bottom: 0;
+    }
+
+    form {
+      background: white;
+      padding: 24px;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .field.full { grid-column: 1 / -1; }
+
+    label {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--green-dark);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 14px 15px;
+      border-radius: 14px;
+      border: 1px solid #d7ddd2;
+      font: inherit;
+      background: #fff;
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    footer {
+      padding: 28px 0 42px;
+      color: #525252;
+    }
+
+    .footer-card {
+      background: white;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(0,0,0,0.05);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .form-wrap,
+      .highlight,
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 34px;
+      }
+
+      h1 {
+        font-size: 2.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#accueil">
+        <img src="logo-northsider.jpg" alt="Logo Entretien Northsider" />
+        <span>Entretien Northsider</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#soumission">Soumission</a>
+        <a href="tel:8192165544" class="btn btn-primary">Appeler maintenant</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">🌲 Fiers de servir les Laurentides</span>
+          <h1>Votre extérieur, propre, net et bien entretenu.</h1>
+          <p>
+            Confiez votre terrain à un pro du coin. Entretien Northsider offre des services
+            d'entretien extérieur résidentiel et commercial pour garder votre propriété impeccable.
+          </p>
+          <p>
+            De la tonte de pelouse au nettoyage à pression, en passant par les gouttières,
+            les fenêtres et l'ouverture ou la fermeture de terrain, vous profitez d'un service local,
+            fiable et professionnel.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#soumission" class="btn btn-primary">Demander une soumission gratuite</a>
+            <a href="mailto:Entretiennorthsider@hotmail.com" class="btn btn-secondary">Écrire un courriel</a>
+          </div>
+
+          <div class="contact-strip">
+            <div class="pill">📞 819-216-5544</div>
+            <div class="pill">📧 Entretiennorthsider@hotmail.com</div>
+            <div class="pill">🏡 Résidentiel & commercial</div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <img src="logo-northsider.jpg" alt="Entretien Northsider" />
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <h2 class="section-title">Services offerts</h2>
+        <p class="section-subtitle">
+          Une gamme de services simples et efficaces pour garder votre terrain et votre propriété en excellent état.
+        </p>
+
+        <div class="services-grid">
+          <div class="card">
+            <h3>Tonte de pelouse</h3>
+            <p>Entretien régulier pour une pelouse propre, uniforme et soignée tout au long de la saison.</p>
+          </div>
+          <div class="card">
+            <h3>Taille de haies et arbustes</h3>
+            <p>Taille précise pour améliorer l'apparence de votre terrain et garder vos végétaux bien entretenus.</p>
+          </div>
+          <div class="card">
+            <h3>Paysagement</h3>
+            <p>Petits travaux d'aménagement pour embellir et structurer vos espaces extérieurs.</p>
+          </div>
+          <div class="card">
+            <h3>Nettoyage à pression</h3>
+            <p>Nettoyage efficace des surfaces extérieures pour redonner un aspect propre et rafraîchi.</p>
+          </div>
+          <div class="card">
+            <h3>Nettoyage complet extérieur</h3>
+            <p>Service global pour remettre votre propriété en ordre au printemps, en été ou à l'automne.</p>
+          </div>
+          <div class="card">
+            <h3>Gouttières & fenêtres</h3>
+            <p>Entretien extérieur minutieux pour améliorer la propreté et le bon fonctionnement de votre bâtiment.</p>
+          </div>
+          <div class="card">
+            <h3>Ouverture de terrain</h3>
+            <p>Préparation du terrain et des aménagements extérieurs pour bien démarrer la saison.</p>
+          </div>
+          <div class="card">
+            <h3>Fermeture de terrain</h3>
+            <p>Travaux de fin de saison pour laisser votre propriété propre, rangée et prête pour l'hiver.</p>
+          </div>
+          <div class="card">
+            <h3>Résidentiel & commercial</h3>
+            <p>Des services adaptés autant aux particuliers qu'aux entreprises dans les Laurentides.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container highlight">
+        <div class="card">
+          <h3>Pourquoi choisir Entretien Northsider?</h3>
+          <ul>
+            <li>Entreprise locale des Laurentides</li>
+            <li>Soumission gratuite et sans pression</li>
+            <li>Services variés pour l'entretien extérieur</li>
+            <li>Approche simple, rapide et professionnelle</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Pour quels types de clients?</h3>
+          <ul>
+            <li>Maisons unifamiliales et terrains privés</li>
+            <li>Chalets et propriétés saisonnières</li>
+            <li>Petits commerces et bâtiments professionnels</li>
+            <li>Clients qui veulent un entretien ponctuel ou régulier</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="soumission">
+      <div class="container">
+        <h2 class="section-title">Demande de soumission</h2>
+        <p class="section-subtitle">
+          Remplissez le formulaire ci-dessous et nous vous contacterons rapidement pour discuter de vos besoins.
+        </p>
+
+        <div class="form-wrap">
+          <div class="info-box">
+            <h3>Soumission gratuite</h3>
+            <p>
+              Décrivez le plus clairement possible le service recherché, le type de propriété et la ville.
+              Cela aidera à préparer une réponse plus rapide et plus précise.
+            </p>
+            <ul>
+              <li>Tonte de pelouse</li>
+              <li>Taille de haies et arbustes</li>
+              <li>Paysagement</li>
+              <li>Nettoyage à pression</li>
+              <li>Gouttières et fenêtres</li>
+              <li>Ouverture ou fermeture de terrain</li>
+            </ul>
+          </div>
+
+          <form name="soumission-northsider" method="POST" action="/merci.html" data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="soumission-northsider" />
+            <p hidden>
+              <label>Ne pas remplir ce champ <input name="bot-field" /></label>
+            </p>
+
+            <div class="grid">
+              <div class="field">
+                <label for="nom">Nom complet</label>
+                <input id="nom" name="nom" type="text" placeholder="Votre nom" required />
+              </div>
+              <div class="field">
+                <label for="telephone">Téléphone</label>
+                <input id="telephone" name="telephone" type="tel" placeholder="819-000-0000" required />
+              </div>
+              <div class="field">
+                <label for="courriel">Courriel</label>
+                <input id="courriel" name="courriel" type="email" placeholder="votre@email.com" required />
+              </div>
+              <div class="field">
+                <label for="ville">Ville</label>
+                <input id="ville" name="ville" type="text" placeholder="Ex. Mont-Blanc" />
+              </div>
+              <div class="field full">
+                <label for="service">Service recherché</label>
+                <select id="service" name="service" required>
+                  <option value="">Choisir un service</option>
+                  <option>Tonte de pelouse</option>
+                  <option>Taille de haies et arbustes</option>
+                  <option>Paysagement</option>
+                  <option>Nettoyage à pression</option>
+                  <option>Nettoyage complet extérieur</option>
+                  <option>Gouttières & fenêtres</option>
+                  <option>Ouverture de terrain</option>
+                  <option>Fermeture de terrain</option>
+                  <option>Autre</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="details">Détails de la demande</label>
+                <textarea id="details" name="details" placeholder="Décrivez votre besoin, le type de terrain ou de bâtiment, la fréquence souhaitée et toute information utile." required></textarea>
+              </div>
+            </div>
+
+            <button class="btn btn-primary" type="submit">Envoyer ma demande</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-card">
+        <div>
+          <strong>Entretien Northsider</strong><br />
+          Services d'entretien extérieur dans les Laurentides.
+        </div>
+        <div>
+          <a href="tel:8192165544">819-216-5544</a><br />
+          <a href="mailto:Entretiennorthsider@hotmail.com">Entretiennorthsider@hotmail.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
